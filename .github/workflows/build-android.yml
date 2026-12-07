@@ -1,61 +1,32 @@
 name: SAVOIR-IA - Android Build
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+workflow_dispatch:
+push:
+branches:
+- main
 
 permissions:
-  contents: read
+contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+build:
+runs-on: ubuntu-latest
 
-    steps:
-      - name: Récupérer SAVOIR-IA
-        uses: actions/checkout@v4
+steps:
+  - name: Télécharger SAVOIR-IA
+    uses: actions/checkout@v4
 
-      - name: Installer Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '17'
+  - name: Installer Java
+    uses: actions/setup-java@v5
+    with:
+      distribution: temurin
+      java-version: '17'
 
-      - name: Installer Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
+  - name: Télécharger le projet Microsoft
+    run: |
+      git clone --depth 1 https://github.com/microsoft/onnxruntime-inference-examples.git microsoft-source
 
-      - name: Télécharger le véritable projet Android
-        uses: actions/checkout@v4
-        with:
-          repository: microsoft/onnxruntime-inference-examples
-          path: microsoft-source
-          fetch-depth: 1
-
-      - name: Vérifier le projet Qwen
-        run: |
-          ls -la microsoft-source/mobile/examples/Qwen_QA/Android
-
-      - name: Installer Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Compiler Android
-        working-directory: microsoft-source/mobile/examples/Qwen_QA/Android
-        run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug --no-daemon
-          else
-            gradle assembleDebug --no-daemon
-          fi
-
-      - name: Publier APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: SAVOIR-IA-APK
-          path: microsoft-source/mobile/examples/Qwen_QA/Android/**/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+  - name: Vérifier les fichiers Qwen
+    run: |
+      find microsoft-source/mobile/examples/Qwen_QA/Android -maxdepth 4 -type f | head -80
