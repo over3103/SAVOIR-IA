@@ -1,0 +1,45 @@
+{
+"app_name": "SAVOIR-IA",
+"package_name": "com.savoiria.education",
+"version": "1.0.0",
+"version_code": 1,
+"language": "fr",
+"offline_mode": true,
+"ai": {
+"provider": "local",
+"model_name": "Qwen2.5-0.5B-Instruct",
+"model_format": "GGUF",
+"quantization": "Q4",
+"model_download_required": true
+},
+"education": {
+"levels": [
+"CP1",
+"CP2",
+"CE1",
+"CE2",
+"CM1",
+"CM2"
+],
+"subjects": [
+"Français",
+"Mathématiques",
+"Sciences",
+"Histoire",
+"Géographie",
+"Dictée",
+"Grammaire",
+"Conjugaison",
+"Orthographe",
+"Vocabulaire"
+]
+},
+"features": {
+"chat": true,
+"lesson_generation": true,
+"exercise_generation": true,
+"correction": true,
+"document_creation": true,
+"spreadsheet_creation": true
+}
+}
